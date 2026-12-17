@@ -119,3 +119,7 @@ node tools/cdp.mjs eval http://127.0.0.1:5188/index.html "document.title" 390 84
 ---
 
 用好奇心驱动 · 看见 SEE LAB
+
+## 许可
+
+MIT（见 [LICENSE](LICENSE)）。
