@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>把一段波，拆成频率 · 看见 SEE LAB</title>
+<meta name="description" content="傅里叶变换交互专题：拖动谐波数量，看圆本轮如何把方波拼出来，理解时域、频域与吉布斯现象。">
+<meta name="theme-color" content="#06080d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2306080d'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%235eead4' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%235eead4'/%3E%3Ccircle cx='47' cy='21' r='3' fill='%23a78bfa'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/topic.css">
+<link rel="stylesheet" href="../assets/css/fourier.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="topic-page" data-root="../" data-page="fourier" data-accent="cyan">
+<div data-site-header></div>
+<main class="topic-main" id="main">
+  <div class="ambient-orb" aria-hidden="true"></div>
+
+  <section class="topic-hero">
+    <div class="shell">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="../index.html">首页</a><span class="sep" aria-hidden="true">/</span>
+        <a href="../index.html#topics">专题</a><span class="sep" aria-hidden="true">/</span>
+        <span class="current" aria-current="page">傅里叶变换</span>
+      </nav>
+      <div class="topic-hero-grid">
+        <div>
+          <p class="topic-kicker">MATH · FOURIER SERIES</p>
+          <h1 class="topic-title">把一段波，<span class="accent">拆成频率</span></h1>
+          <p class="topic-lead">任何复杂的振动，都能写成一群简单正弦波的和。拖动下面实验里的谐波数量，你会亲眼看见方波的直角，是怎样被一根根旋转的指针慢慢"磨"出来的。</p>
+        </div>
+        <div class="topic-meta">
+          <p class="topic-meta-item">难度 <strong>入门</strong></p>
+          <p class="topic-meta-item">阅读 <strong>≈ 6 分钟</strong></p>
+          <p class="topic-meta-item">交互 <strong>1 个实验</strong></p>
+        </div>
+      </div>
+      <div class="hero-equation" role="math" aria-label="傅里叶级数一般形式">
+        <span>f(t) =</span>
+        <span class="eq-accent">a₀/2</span>
+        <span>+</span>
+        <span class="eq-accent">Σ</span>
+        <span>( aₙ cos nωt + bₙ sin nωt )</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="shell article-shell">
+    <div class="article-grid">
+      <aside class="toc" aria-label="本页目录">
+        <p class="toc-title">目录 · CONTENTS</p>
+        <ol>
+          <li><a href="#intuition">直觉：耳朵就是频谱仪</a></li>
+          <li><a href="#series">方波的配方</a></li>
+          <li><a href="#epicycles">圆本轮与吉布斯</a></li>
+          <li><a href="#applications">现实里的出场</a></li>
+          <li><a href="#lab">动手拆一次</a></li>
+        </ol>
+        <p class="toc-note"><span>提示</span>实验全部由键盘可操作，动画可暂停。</p>
+      </aside>
+
+      <article class="article-body">
+        <section id="intuition">
+          <p class="section-label">01 <span>/ INTUITION</span></p>
+          <h2>你每天都在做傅里叶，只是没写公式</h2>
+          <p>一句话里同时有低沉的元音和高频的齿音。耳蜗沿着基底膜把它们摊开：低频在顶端震动，高频在底部震动。你听见的不是一团模糊的声音，而是一张被身体拆好的成分表。傅里叶做的，就是把这件事写成数学。</p>
+          <p>给定一段周期为 <em>T</em> 的信号 <em>f(t)</em>，傅里叶断言：只要它满足很宽的条件，就能写成一串正弦和余弦的加权和。妙处在于正弦之间"正交"——不同频率的两条波乘在一起，在一个周期里积分为零。于是每个频率的权重可以被单独称出来，彼此不串扰。</p>
+          <div class="mini-flow" aria-label="分解与合成流程">
+            <span>一段波形</span><i>→ 分解 →</i><span>每个频率的振幅与相位</span><i>→ 叠加 →</i><span>还原波形</span>
+          </div>
+          <dl class="term-grid">
+            <div class="term">
+              <dt>时域 · TIME DOMAIN</dt>
+              <dd>横轴是时间。你看到的曲线，是所有频率成分叠加之后的<strong>结果</strong>，一眼看不出里面藏了什么。</dd>
+            </div>
+            <div class="term">
+              <dt>频域 · FREQUENCY DOMAIN</dt>
+              <dd>横轴是频率。每根竖线是一个正弦成分的高度（振幅）和位置（相位），这是它的<strong>配方</strong>。</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section id="series">
+          <p class="section-label">02 <span>/ THE SERIES</span></p>
+          <h2>方波：用光滑的正弦，拼出一条直角</h2>
+          <p>方波是最苛刻的教材：它每半个周期从 +1 猛跳到 −1，处处是折角，看起来与圆滑的正弦毫无血缘。可它的傅里叶级数异常简洁——只留下奇数次谐波，振幅按 1/<em>k</em> 递减：</p>
+          <div class="formula" role="math" aria-label="方波的傅里叶级数">
+            <div class="formula-main">f(t) = <span class="sym">4/π</span> · <span class="sym">Σ</span><sub>k=1,3,5…</sub> sin(kωt) / k</div>
+            <p class="formula-note">ω = 2π / T　·　只保留奇次谐波　·　4/π ≈ 1.273</p>
+          </div>
+          <p>系数 4/π 让峰值正好落在 ±1。为什么是 1/<em>k</em>？把方波与 sin(kωt) 相乘再积分，重叠面积恰好正比于 1/<em>k</em>：基波最响，三次谐波只剩三分之一，五次五分之一……每一项都在补齐前一项留下的"方"。三角波收敛快得多，因为它的斜率连续，不需要那么多高频；锯齿波最"难搞"，需要全部整数次谐波，符号还交替变化。</p>
+          <dl class="term-grid">
+            <div class="term">
+              <dt>SQUARE / 方波</dt>
+              <dd>奇次谐波，振幅 4/(πk)。边缘最陡，收敛最慢，跳变处永远有过冲。</dd>
+            </div>
+            <div class="term">
+              <dt>TRIANGLE / 三角波</dt>
+              <dd>奇次谐波，振幅 8/(π²k²)，符号交替。波形连续，高频小，收敛最快。</dd>
+            </div>
+            <div class="term">
+              <dt>SAWTOOTH / 锯齿波</dt>
+              <dd>全部整数次谐波，振幅 2/(πn)，符号交替。斜坡长，谐波密。</dd>
+            </div>
+            <div class="term">
+              <dt>ORTHOGONAL / 正交</dt>
+              <dd>不同频率的正弦相乘，一个周期内积分恒为零。这是"分离"的前提。</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section id="epicycles">
+          <p class="section-label">03 <span>/ EPICYCLES</span></p>
+          <h2>圆本轮：把加法画成旋转</h2>
+          <p>每一项 sin(kωt) 都可以看成一根匀速旋转的指针：长度等于振幅，角速度是基波的 <em>k</em> 倍，起始角度对应相位（负系数相当于先转半圈）。第一根指针绕圆心转，第二根绑在它的末端、转三倍快，第三根再绑上去……所有指针首尾相接，末端的<strong>高度</strong>就是此刻的 f(t)。链条扫过的轨迹，正好是旁边那条合成曲线。</p>
+          <p>于是"高频决定边缘"不再抽象：高频项转得快、半径小，专门负责制造陡峭的拐角与尖锐的细节；低频的大圆只负责整体轮廓。把高频砍掉，方波的直角立刻塌成一团圆角——图像压缩、音频降噪都在利用这一点：人眼、人耳对高频细节更迟钝，先被扔掉的总是它们。</p>
+          <div class="callout">
+            <span class="callout-label">吉布斯现象 · GIBBS PHENOMENON</span>
+            <p>无论加到多少项，跳变两侧总会留下约 9% 的过冲（方波精确值约 8.95%）。它不随项数增加而消失，只是被挤得越来越窄、越来越贴近断点。这不是算错，而是"用光滑函数逼近不连续"必须付的代价。削掉高频之后听到的"振铃"，正是它在作怪。</p>
+          </div>
+          <blockquote class="pull-quote">
+            <p>圆本轮不是示意图。它就是傅里叶级数的几何本体。</p>
+            <cite>看见 SEE LAB · 交互笔记</cite>
+          </blockquote>
+        </section>
+
+        <section id="applications">
+          <p class="section-label">04 <span>/ IN THE WILD</span></p>
+          <h2>它藏在你每天用的东西里</h2>
+          <p>MP3 把声音切成短段，用 MDCT 换成频率系数，人耳听不出来的频段干脆少给比特；JPEG 对 8×8 小块做 DCT（傅里叶的近亲），量化之后大量高频系数归零，这是它能丢掉九成数据还看得过去的原因。降噪耳机做的是同一件事：噪声在频域铺得均匀，人声集中在少数窄带，按频率开门关门即可。</p>
+          <p>再往远一点：短时傅里叶把一维波形摊成"时间 × 频率"的频谱图，语音识别、地震勘探、心电图分析都靠它。代价是一个取舍——窗口短，看得清"什么时候"，看不清"哪个频率"；窗口长则相反。这条无法同时精确的边界，是海森堡不确定性原理的数学表亲。</p>
+          <p>傅里叶本人并没有压缩任何信息，他只是把信息换了一个坐标系摆放。真正省下空间的，是随后那一步"扔掉"；而决定扔什么的，永远是频率。</p>
+        </section>
+      </article>
+    </div>
+  </div>
+
+  <section class="lab-section" id="lab">
+    <div class="shell">
+      <div class="lab-head">
+        <p class="eyebrow">互动实验 · INTERACTIVE LAB</p>
+        <h2>把方波<em>拆开</em>，再拼回去</h2>
+        <p>拖高谐波数量，看误差如何下降、直角如何逼近；切换波形，比较三种"配方"的手感。所有曲线每一帧现场计算，声音由 Web Audio 合成。</p>
+      </div>
+      <div class="lab-shell">
+        <div class="lab-stage">
+          <div class="lab-stage-bar">
+            <span class="lab-badge" id="lab-status">运行中 · LIVE</span>
+            <span id="lab-stage-meta">N = 15 · 方波</span>
+          </div>
+          <div class="canvas-frame" id="fourier-frame">
+            <canvas id="fourier-canvas" role="img" aria-label="左侧为傅里叶圆本轮链条，右侧为理想波形与有限项合成波形的对比"></canvas>
+          </div>
+          <div class="fourier-legend" aria-hidden="true">
+            <span class="fl-item fl-synth">合成波形</span>
+            <span class="fl-item fl-ideal">理想波形</span>
+            <span class="fl-item fl-phase">当前相位</span>
+            <span class="fl-item fl-epi">圆本轮</span>
+          </div>
+          <p class="canvas-hint">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+            <span>横轴是一个完整周期（0 → 2π）。虚线是理想波形，实线是 N 项之和；圆本轮缩放会自动适配画布。</span>
+          </p>
+        </div>
+
+        <div class="lab-panel">
+          <div class="control">
+            <div class="control-head">
+              <label class="control-label" for="harmonic-count">谐波数量</label>
+              <output class="control-value" id="harmonic-out" for="harmonic-count">15</output>
+            </div>
+            <input id="harmonic-count" type="range" min="1" max="31" step="2" value="15" aria-describedby="harmonic-hint">
+            <p class="control-hint" id="harmonic-hint">左端是只有基波的光滑曲线，右端接近真实直角。</p>
+          </div>
+
+          <div class="control">
+            <p class="control-label" id="waveform-label">波形选择</p>
+            <div class="segmented" role="group" aria-labelledby="waveform-label" id="waveform-group">
+              <button type="button" data-wave="square" aria-pressed="true">方波</button>
+              <button type="button" data-wave="sawtooth" aria-pressed="false">锯齿波</button>
+              <button type="button" data-wave="triangle" aria-pressed="false">三角波</button>
+            </div>
+          </div>
+
+          <div class="lab-actions">
+            <button class="btn-ui" id="toggle-play" type="button" aria-pressed="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>
+              <span id="toggle-play-label">暂停动画</span>
+            </button>
+            <button class="btn-ui" id="toggle-sound" type="button" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg>
+              <span id="toggle-sound-label">试听音色</span>
+            </button>
+          </div>
+
+          <div class="readouts">
+            <div class="readout">
+              <span class="readout-label">谐波数量</span>
+              <span class="readout-value"><span id="r-count">15</span><small>项</small></span>
+            </div>
+            <div class="readout is-accent">
+              <span class="readout-label">RMSE 误差</span>
+              <span class="readout-value"><span id="r-rmse">--</span><small>%</small></span>
+            </div>
+            <div class="readout">
+              <span class="readout-label">当前波形</span>
+              <span class="readout-value is-text" id="r-wave">方波</span>
+            </div>
+            <div class="readout">
+              <span class="readout-label">最高次谐波</span>
+              <span class="readout-value" id="r-top">n = 29</span>
+            </div>
+          </div>
+
+          <div class="lab-formula">
+            <span class="lab-formula-label">当前级数 · SERIES</span>
+            <code id="r-formula">f(t) = 4/π · Σ sin(kωt)/k，k = 1, 3, …, 29</code>
+          </div>
+
+          <p class="lab-note"><strong>读数说明</strong>：方波与三角波只保留奇次谐波，滑块 N 为项数，最高次为 2N−1；锯齿波保留 n = 1…N 的全部整数次。RMSE 是合成曲线相对理想波形的均方根误差，以理想峰值 1 为基准。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="shell article-shell">
+    <div class="recap">
+      <div class="recap-head">
+        <h2>带走三句话</h2>
+        <p class="eyebrow">RECAP</p>
+      </div>
+      <div class="recap-grid">
+        <div class="recap-card">
+          <span>01 叠加</span>
+          <p>任何足够规则的波形，都是正弦波的加权和；那组权重，就是它的频谱。</p>
+        </div>
+        <div class="recap-card">
+          <span>02 分工</span>
+          <p>低频负责轮廓，高频负责边缘。砍掉高频，最先丢失的是锐度与细节。</p>
+        </div>
+        <div class="recap-card">
+          <span>03 视角</span>
+          <p>时域与频域是同一段信息的两套坐标，傅里叶只是那把换坐标的尺子。</p>
+        </div>
+      </div>
+      <a class="next-topic" href="relativity.html">
+        <div>
+          <p class="next-topic-label">NEXT EXPERIMENT</p>
+          <h3>时间膨胀：跑得越快，时间越慢</h3>
+          <p>从光速不变出发，陪一束光走一趟车厢，"同时"就不再绝对。</p>
+        </div>
+        <span class="next-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </a>
+      <p class="source-note"><strong>参考</strong>：Joseph Fourier，《热的解析理论》（1822）；方波过冲常数 8.95%（Gibbs, 1899）。页内曲线由 Canvas 实时计算，试听音色由 Web Audio 现场合成，未使用任何第三方库或 CDN。</p>
+    </div>
+  </div>
+</main>
+<div data-site-footer></div>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/fourier.js"></script>
+</body>
+</html>

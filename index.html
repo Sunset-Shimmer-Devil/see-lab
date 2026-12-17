@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>看见 SEE LAB · 让抽象的知识变得看得见</title>
+    <meta
+      name="description"
+      content="看见 SEE LAB 是一间交互知识实验室。三个可以亲手拨动的实验：傅里叶变换、狭义相对论时间膨胀、梯度下降。拖动、观察、真正理解。"
+    />
+    <meta name="theme-color" content="#06080d" />
+    <meta property="og:title" content="看见 SEE LAB · 交互知识实验室" />
+    <meta
+      property="og:description"
+      content="不是读完，而是玩懂。用交互式动画讲解傅里叶变换、时间膨胀与梯度下降。"
+    />
+    <meta property="og:type" content="website" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2306080d'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%235eead4' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%235eead4'/%3E%3Ccircle cx='47' cy='21' r='3' fill='%23a78bfa'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="assets/css/site.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body class="home-page" data-root="" data-page="home">
+    <div data-site-header></div>
+
+    <main id="main">
+      <!-- ======================================================
+           HERO
+           ====================================================== -->
+      <section class="home-hero" aria-labelledby="hero-title">
+        <div class="shell hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">
+              <span class="dot"></span>
+              INTERACTIVE KNOWLEDGE LAB · 交互知识实验室
+            </p>
+            <h1 class="hero-title" id="hero-title">
+              <span class="line">让抽象的知识，</span>
+              <span class="line grad">变得看得见。</span>
+            </h1>
+            <p class="hero-lead">
+              不是读完，而是玩懂。三个可以亲手拨动的模型——
+              <strong>拆开一段波形、追上光速、训练一台机器</strong>。
+              每一次拖动，都会立刻变成你能感知的因果。
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#topics">
+                开始探索
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 5v14M6 13l6 6 6-6" />
+                </svg>
+              </a>
+              <a class="btn btn-ghost" href="#why">
+                为什么是交互
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M8 7h9v9" />
+                </svg>
+              </a>
+            </div>
+            <p class="hero-meta">
+              <span>3 个交互实验</span>
+              <span>0 插件</span>
+              <span>60 FPS 实时演算</span>
+            </p>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <canvas id="hero-canvas"></canvas>
+            <div class="orbit-chip chip-a"><i></i>Σ sin(nωt) · 谐波叠加</div>
+            <div class="orbit-chip chip-b"><i></i>γ = 1/√(1−β²) · 时间膨胀</div>
+            <div class="orbit-chip chip-c"><i></i>−∇L · 最陡下降方向</div>
+          </div>
+        </div>
+        <a class="hero-scroll" href="#topics" aria-label="向下滚动到实验主题">SCROLL TO EXPLORE</a>
+      </section>
+
+      <!-- ======================================================
+           TICKER
+           ====================================================== -->
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track" id="ticker-track">
+          <span class="ticker-item">傅里叶级数 · FOURIER SERIES</span>
+          <span class="ticker-item">光速不变 · INVARIANT LIGHT SPEED</span>
+          <span class="ticker-item">梯度下降 · GRADIENT DESCENT</span>
+          <span class="ticker-item">拖动 · 观察 · 理解</span>
+          <span class="ticker-item">看见 SEE LAB</span>
+        </div>
+      </div>
+
+      <!-- ======================================================
+           TOPICS
+           ====================================================== -->
+      <section class="section topics" id="topics" aria-labelledby="topics-title">
+        <div class="shell">
+          <div class="section-head reveal">
+            <div class="section-head-main">
+              <p class="section-kicker"><span>01</span> / 三个实验</p>
+              <h2 class="section-title" id="topics-title">
+                选一个好奇的问题，<br />亲手把它拆开。
+              </h2>
+              <p class="section-desc">
+                每个主题都从一个反直觉的问题开始。你不必先学会公式，
+                只要拖动、观察、再拖动一次。
+              </p>
+            </div>
+            <p class="section-side">Pick a question · 03 experiments</p>
+          </div>
+
+          <div class="topics-grid">
+            <a class="topic-card reveal" data-accent="cyan" href="topics/fourier.html">
+              <div class="card-preview">
+                <canvas data-preview="fourier" aria-hidden="true"></canvas>
+                <span class="preview-label">LIVE WAVE</span>
+              </div>
+              <div class="card-body">
+                <div class="card-meta">
+                  <span>数学 · MATHEMATICS</span>
+                  <span class="card-index">01</span>
+                </div>
+                <h3 class="card-title">把一段波，<br />拆成频率</h3>
+                <p class="card-desc">
+                  拖动谐波数量，看方波如何被一条条正弦波拼出来，
+                  顺便认识那个不会消失的吉布斯振铃。
+                </p>
+                <ul class="card-tags">
+                  <li>傅里叶级数</li>
+                  <li>频域</li>
+                  <li>声音</li>
+                </ul>
+                <span class="card-cta">
+                  进入实验
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7M8 7h9v9" />
+                  </svg>
+                </span>
+              </div>
+            </a>
+
+            <a class="topic-card reveal" data-accent="amber" href="topics/relativity.html">
+              <div class="card-preview">
+                <canvas data-preview="relativity" aria-hidden="true"></canvas>
+                <span class="preview-label">LIGHT CLOCK</span>
+              </div>
+              <div class="card-body">
+                <div class="card-meta">
+                  <span>物理 · PHYSICS</span>
+                  <span class="card-index">02</span>
+                </div>
+                <h3 class="card-title">为什么高速运动，<br />时间会变慢</h3>
+                <p class="card-desc">
+                  拨动速度滑块，让两座光钟同时走。光子走的路更长，
+                  而光速不变——时间只能改变。
+                </p>
+                <ul class="card-tags">
+                  <li>光钟</li>
+                  <li>洛伦兹因子</li>
+                  <li>时间膨胀</li>
+                </ul>
+                <span class="card-cta">
+                  进入实验
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7M8 7h9v9" />
+                  </svg>
+                </span>
+              </div>
+            </a>
+
+            <a class="topic-card reveal" data-accent="violet" href="topics/gradient.html">
+              <div class="card-preview">
+                <canvas data-preview="gradient" aria-hidden="true"></canvas>
+                <span class="preview-label">LOSS LANDSCAPE</span>
+              </div>
+              <div class="card-body">
+                <div class="card-meta">
+                  <span>人工智能 · MACHINE LEARNING</span>
+                  <span class="card-index">03</span>
+                </div>
+                <h3 class="card-title">机器如何从错误里，<br />找到方向</h3>
+                <p class="card-desc">
+                  在损失地形上放下一个点，调大调小学习率，看它如何下山——
+                  或者一步跨过整个山谷。
+                </p>
+                <ul class="card-tags">
+                  <li>梯度</li>
+                  <li>学习率</li>
+                  <li>损失函数</li>
+                </ul>
+                <span class="card-cta">
+                  进入实验
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7M8 7h9v9" />
+                  </svg>
+                </span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================
+           PRINCIPLES
+           ====================================================== -->
+      <section class="section principles" id="why" aria-labelledby="why-title">
+        <div class="shell">
+          <div class="section-head reveal">
+            <div class="section-head-main">
+              <p class="section-kicker"><span>02</span> / 设计理念</p>
+              <h2 class="section-title" id="why-title">
+                读一遍，不如亲手拨一次。
+              </h2>
+              <p class="section-desc">
+                文字擅长描述结论，动画擅长呈现关系，而交互让你成为因果的一部分。
+                三者叠在一起，抽象才真正落地。
+              </p>
+            </div>
+            <p class="section-side">Why interactive · 03 principles</p>
+          </div>
+
+          <div class="principles-grid">
+            <article class="principle reveal">
+              <span class="principle-no">01</span>
+              <h3>让变量变成手感</h3>
+              <p>
+                谐波数量、速度、学习率——这些参数在教科书里只是一串符号。
+                做成滑块之后，你立刻能感到「多一点」和「少一点」的差别。
+              </p>
+            </article>
+            <article class="principle reveal">
+              <span class="principle-no">02</span>
+              <h3>把因果压缩到一帧</h3>
+              <p>
+                每一次拖动都在下一帧得到反馈。你不必在脑内模拟十步，
+                动画会替你完成，并把关键的关系留在视觉记忆里。
+              </p>
+            </article>
+            <article class="principle reveal">
+              <span class="principle-no">03</span>
+              <h3>用直觉记住，而不是背诵</h3>
+              <p>
+                公式仍然重要，但它应该生长在你已经见过的现象之上。
+                先看见，再命名，最后才是推导。
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================
+           MANIFESTO
+           ====================================================== -->
+      <section class="section" aria-labelledby="manifesto-title">
+        <div class="shell">
+          <div class="manifesto reveal">
+            <div class="manifesto-inner">
+              <p class="eyebrow"><span class="dot"></span> OUR MANIFESTO</p>
+              <h2 class="manifesto-title" id="manifesto-title">
+                知识不该只是被记住，<br />
+                <em>它应该被看见。</em>
+              </h2>
+              <p>
+                看见实验室想做的，不是把课本搬到屏幕上，而是为每一个抽象概念
+                造一个可以反复试错的微缩世界。你可以把时间调慢，把波形拆散，
+                把机器放到山谷边上——然后亲眼看着它发生。
+              </p>
+              <div class="manifesto-actions">
+                <a class="btn btn-primary" href="topics/fourier.html">
+                  从傅里叶开始
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </a>
+                <a class="btn btn-ghost" href="#topics">回到全部实验</a>
+              </div>
+            </div>
+            <div class="manifesto-figure" aria-hidden="true">
+              <canvas id="manifesto-canvas"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div data-site-footer></div>
+
+    <noscript>
+      <div style="padding: 18px; text-align: center; background: #121a26; color: #c7d2df; font-size: 13px">
+        看见实验室的互动实验需要 JavaScript。请开启后重新加载页面。
+      </div>
+    </noscript>
+
+    <script src="assets/js/site.js"></script>
+    <script src="assets/js/home.js"></script>
+  </body>
+</html>

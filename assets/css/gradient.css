@@ -1,0 +1,126 @@
+/* ============================================================
+   看见 SEE LAB — 梯度下降专题页专属图形辅助
+   仅作用于本页；不覆盖共享类的基础定义。
+   ============================================================ */
+
+/* 主地形画布：4:3 与数学定义域同比例，避免拉伸 */
+.lab-stage .canvas-frame {
+  --canvas-ratio: 4 / 3;
+}
+
+/* 损失曲线小图 */
+.lab-stage .mini-chart {
+  height: 112px;
+  margin-top: 12px;
+}
+
+/* 画布角注：加深色底，避免压在等高线上读不清 */
+.canvas-frame .canvas-corner {
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: rgba(6, 8, 13, 0.58);
+  color: rgba(199, 210, 223, 0.66);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+/* 顶部居中的操作提示（共享类未定义 tr 修饰符） */
+.canvas-frame .canvas-corner.tr {
+  top: 9px;
+  right: auto;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* 学习率三段刻度 */
+.lr-scale {
+  display: flex;
+  margin-top: -2px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  color: var(--faint);
+}
+
+.lr-scale span {
+  padding-top: 5px;
+  border-top: 2px solid rgba(148, 163, 184, 0.18);
+  text-align: center;
+}
+
+.lr-scale span:nth-child(1) {
+  flex: 0 0 10%;
+  border-top-color: rgba(251, 191, 36, 0.42);
+}
+
+.lr-scale span:nth-child(2) {
+  flex: 0 0 63%;
+  border-top-color: rgba(52, 211, 153, 0.4);
+}
+
+.lr-scale span:nth-child(3) {
+  flex: 0 0 27%;
+  border-top-color: rgba(251, 113, 133, 0.42);
+}
+
+/* 学习率区间提示的文字状态色 */
+.control-hint.is-good {
+  color: rgba(52, 211, 153, 0.92);
+}
+
+.control-hint.is-warn {
+  color: rgba(251, 191, 36, 0.92);
+}
+
+/* 状态胶囊 + 说明文字 */
+.lab-status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+}
+
+.status-detail {
+  color: var(--faint);
+  font-size: 10.5px;
+  line-height: 1.6;
+}
+
+.status-detail strong {
+  color: var(--text-soft);
+  font-weight: 600;
+}
+
+/* 自动训练按钮的播放 / 暂停图标切换 */
+.btn-ui .icon-pause {
+  display: none;
+}
+
+.btn-ui.is-running .icon-play {
+  display: none;
+}
+
+.btn-ui.is-running .icon-pause {
+  display: block;
+}
+
+/* 窄屏：小图略矮，省出纵向空间 */
+@media (max-width: 620px) {
+  .lab-stage .mini-chart {
+    height: 98px;
+  }
+
+  .canvas-frame .canvas-corner {
+    font-size: 8px;
+    letter-spacing: 0.06em;
+  }
+
+  /* 窄屏把操作提示移到底部，避免和起点标记挤在顶部 */
+  .canvas-frame .canvas-corner.tr {
+    top: auto;
+    bottom: 9px;
+    left: 12px;
+    right: auto;
+    transform: none;
+  }
+}

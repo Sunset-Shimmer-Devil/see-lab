@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>梯度下降 · 蒙着眼下山，也能找到谷底 · 看见 SEE LAB</title>
+<meta name="description" content="梯度下降的直觉与实验：把参数当作地面坐标、损失当作海拔，沿负梯度一小步一小步下山。亲手调节学习率，看路径在损失地形上收敛、震荡或发散。">
+<meta name="theme-color" content="#06080d">
+<link
+  rel="icon"
+  href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2306080d'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%235eead4' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%235eead4'/%3E%3Ccircle cx='47' cy='21' r='3' fill='%23a78bfa'/%3E%3C/svg%3E"
+>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/topic.css">
+<link rel="stylesheet" href="../assets/css/gradient.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="topic-page" data-root="../" data-page="gradient" data-accent="violet">
+<div data-site-header></div>
+<main class="topic-main" id="main">
+  <div class="ambient-orb" aria-hidden="true"></div>
+
+  <section class="topic-hero">
+    <div class="shell">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="../index.html">首页</a>
+        <span class="sep">/</span>
+        <a href="../index.html#topics">人工智能</a>
+        <span class="sep">/</span>
+        <span class="current">梯度下降</span>
+      </nav>
+      <div class="topic-hero-grid">
+        <div>
+          <span class="topic-kicker">ARTIFICIAL INTELLIGENCE · 03</span>
+          <h1 class="topic-title">蒙着眼下山，<span class="accent">也能找到谷底</span></h1>
+          <p class="topic-lead">梯度下降是今天几乎所有模型的训练方式。它的全部秘密只有两步：<strong>摸清哪边最陡</strong>，然后<strong>朝反方向挪一小步</strong>。剩下的问题只有一个——这一步，迈多大？</p>
+        </div>
+        <div class="topic-meta">
+          <span class="topic-meta-item">专题 <strong>03</strong></span>
+          <span class="topic-meta-item">阅读 <strong>7 分钟</strong></span>
+          <span class="topic-meta-item">实验 <strong>Canvas</strong></span>
+          <span class="topic-meta-item">难度 <strong>入门</strong></span>
+        </div>
+      </div>
+      <div class="hero-equation" role="img" aria-label="更新公式：θ 更新为 θ 减去 η 乘以梯度">
+        <span>θ</span>
+        <span class="eq-accent">← θ − η∇L(θ)</span>
+        <span class="eq-sep">/</span>
+        <span class="eq-text">沿最陡上坡的反方向，走一小步</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="shell article-shell">
+    <div class="article-grid">
+      <aside class="toc">
+        <p class="toc-title">本页目录</p>
+        <nav aria-label="本页目录">
+          <ol>
+            <li><a href="#terrain">01 损失地形</a></li>
+            <li><a href="#gradient">02 梯度方向</a></li>
+            <li><a href="#learning-rate">03 学习率</a></li>
+            <li><a href="#reality">04 真实世界</a></li>
+          </ol>
+        </nav>
+        <p class="toc-note"><span>读前提示</span>公式只需要加减乘；页面底部有一块可以真的训练起来的实验场。</p>
+      </aside>
+
+      <article class="article-body">
+        <section id="terrain">
+          <div class="section-label">01 <span>LOSS LANDSCAPE</span> · 损失地形</div>
+          <h2>把模型放回一片地形里</h2>
+          <p>训练一个模型，最常见的画面是参数在动、损失在降。但如果把这两件事放进同一张图，画面会突然变得像登山——只不过这次是往下走。</p>
+          <p>把一组参数 (x, y) 当成地面上的坐标，把损失 L(x, y) 当成那个位置的海拔。整个训练目标就变成：在这片看不见的地形里，找到海拔最低的谷底。谷底可能不止一个，也可能藏在雾里。</p>
+          <p>页面下方就是一片这样的玩具地形：中央有一个大谷，四周散着几处小洼地。你能一眼看出哪里最低，但模型不能。它只摸得到脚下这一小块地面的坡度。</p>
+          <p>图里每一处高低都不是装饰，而是把一组参数代入损失函数算出来的结果。地形是真的，只是被压成了二维：两个参数、一个损失，正好画成一张图。</p>
+          <div class="callout">
+            <span class="callout-label">WHY BLINDFOLDED</span>
+            <p>真实模型动辄上亿个参数，既画不成图，也无法一眼找到最低点。能依赖的只有脚下一阶信息：往哪边走最陡，坡有多斜。</p>
+          </div>
+        </section>
+
+        <section id="gradient">
+          <div class="section-label">02 <span>GRADIENT</span> · 梯度</div>
+          <h2>梯度只回答一个问题：哪边最陡</h2>
+          <p>站在山坡上，如果只能问一个问题，最有用的是：往哪个方向走，海拔上升得最快？答案是梯度 ∇L = (∂L/∂x, ∂L/∂y)。</p>
+          <p>偏导数 ∂L/∂x 的意思是：只把 x 挪一点点，海拔会变多少；∂L/∂y 同理。把两个方向的变化率拼成一个向量，它就指向最陡的上坡。它指向高处，而不是低处——这是初学者最常记反的一点。</p>
+          <div class="formula">
+            <div class="formula-main">θ<sub>t+1</sub> <span class="sym">=</span> θ<sub>t</sub> <span class="sym">−</span> η <span class="sym">·</span> ∇L(θ<sub>t</sub>)</div>
+            <div class="formula-note">θ 参数向量 · η 学习率 · ∇L 当前位置的梯度</div>
+          </div>
+          <p>既然梯度指向最陡的上坡，想下山就朝反方向迈一步：前面的负号就是全部的秘密。每走一步都要重新算一次梯度，因为脚下的坡一直在变。只要这一步足够小，损失几乎一定会下降。</p>
+          <div class="pull-quote">
+            <p>梯度负责指出上坡的方向，负号负责把它反过来。剩下的事，交给一步又一步。</p>
+            <cite>SEE LAB · 一句直觉</cite>
+          </div>
+        </section>
+
+        <section id="learning-rate">
+          <div class="section-label">03 <span>LEARNING RATE</span> · 学习率</div>
+          <h2>学习率只决定一件事：这一步迈多大</h2>
+          <p>现在只剩一个旋钮：步长 η，也就是学习率。方向已经确定了，剩下的全部风险都藏在这一个数字里。它不改变方向，只决定你沿这个方向走多远——以及会不会一脚踩空。</p>
+          <ul>
+            <li><strong>太小</strong>：每一步只挪一丁点，路径贴着等高线慢慢蹭，步数耗尽还没到谷底，算力全花在犹豫上。</li>
+            <li><strong>合适</strong>：步子与当地坡度的尺度相当，路径干脆地滑进最近的谷底，几十步内收工。</li>
+            <li><strong>太大</strong>：一步跨过谷底，落到对面更高的坡上；下一步再跨回来。损失不再下降，点在两个谷底之间来回横跳；再大就会越过稳定边界，数值发散。</li>
+          </ul>
+          <div class="mini-flow" aria-label="梯度下降的循环：算梯度，反向迈一步，再算梯度">
+            <span>算梯度</span><i>→</i><span>反向迈一步</span><i>→</i><span>再算梯度</span><i>→</i><span>…</span>
+          </div>
+          <div class="callout">
+            <span class="callout-label">动手提示</span>
+            <p>在实验区把学习率从 0.05 一路拉到 0.85：同一座山、同一个起点，路径会从「慢动作」变成「稳步下山」，再到「来回横跳」。山没变，只是步长变了。</p>
+          </div>
+        </section>
+
+        <section id="reality">
+          <div class="section-label">04 <span>REAL WORLD</span> · 真实世界</div>
+          <h2>真实的山谷从不光滑</h2>
+          <p>真实损失地形比这张图难看得多：维度高得多，表面粗糙得多，有窄谷、有高原，还有鞍点——某个方向上坡，另一个方向下坡，梯度为零，人却不在谷底。</p>
+          <p>这也是随机梯度下降存在的原因：每次只用一小批数据估算梯度，方向带着噪声。噪声听起来是缺点，实际却常常是优点——它能把卡在浅坑里的参数晃出去，去更大的谷底碰运气。</p>
+          <p>工程上的改进大多围绕两件事：把方向估得更稳（动量、Adam），把步长调得更聪明（学习率衰减、warmup）。可底层那句话始终没变：沿着坡的反方向，一小步一小步地走。从推荐系统到今天的语言模型，预训练的全部过程，就是把这个动作在数十亿维的地形上重复上百万次。所以看损失曲线时，别只问「降没降」，还要问「稳不稳」。</p>
+          <div class="callout">
+            <span class="callout-label">别被二维直觉骗了</span>
+            <p>在这页的地形里，谷底是一个点；在上亿维的模型里，谷底可能是一整片平原。这时「收敛」不再意味着落到某个精确的点，而是损失不再有明显变化。</p>
+          </div>
+          <dl class="term-grid">
+            <div class="term">
+              <dt>LOSS · 损失</dt>
+              <dd>当前参数对应的「海拔」。训练就是把这个数字压低。</dd>
+            </div>
+            <div class="term">
+              <dt>GRADIENT · 梯度</dt>
+              <dd>∂L/∂x 与 ∂L/∂y 拼成的向量，指向最陡的上坡。</dd>
+            </div>
+            <div class="term">
+              <dt>LEARNING RATE · 学习率</dt>
+              <dd>每次沿负梯度走多远。太大震荡，太小太慢。</dd>
+            </div>
+            <div class="term">
+              <dt>CONVERGENCE · 收敛</dt>
+              <dd>梯度接近零，继续走也几乎不会让损失再降。</dd>
+            </div>
+          </dl>
+        </section>
+      </article>
+    </div>
+  </div>
+
+  <section class="lab-section" id="lab">
+    <div class="shell">
+      <div class="lab-head">
+        <span class="eyebrow"><span class="dot"></span>INTERACTIVE LAB · 03</span>
+        <h2>亲手把点推<em>下山</em></h2>
+        <p>点击地形任意位置设定起点，拨动学习率，然后单步或自动训练。路径、读数与损失曲线会同时回答：这一步，走得好不好。</p>
+      </div>
+
+      <div class="lab-shell">
+        <div class="lab-stage">
+          <div class="lab-stage-bar">
+            <span class="lab-badge">GRADIENT DESCENT</span>
+            <span>LOSS LANDSCAPE · 2D</span>
+          </div>
+          <div class="canvas-frame is-interactive" id="terrainFrame">
+            <canvas id="terrainCanvas" role="img" tabindex="0"
+              aria-label="梯度下降损失地形画布。默认起点 x=3.20，y=2.40，损失 5.75。尚未开始训练。点击设定起点；方向键微调起点，回车单步。"></canvas>
+            <span class="canvas-corner tl">暖色 = 高 · 等高线 ≈ 0.18</span>
+            <span class="canvas-corner tr">点击 / 轻触 设置起点</span>
+            <span class="canvas-corner br">x ∈ [−4, 4] · y ∈ [−3, 3]</span>
+            <p class="canvas-empty" id="canvasFallback" hidden>当前浏览器没有可用的 Canvas 2D，实验区无法运行。页面中的公式与文字内容不受影响。</p>
+          </div>
+          <p class="canvas-hint">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.6v.1"/></svg>
+            <span>紫色折线是下降路径，青色箭头是当前负梯度方向，黄色圆点是起点，绿色十字是全局谷底。悬停可读取任意位置的坐标与损失。</span>
+          </p>
+          <div class="mini-chart" id="lossChartWrap">
+            <span class="mini-chart-head">LOSS / 每次迭代 · 对数刻度</span>
+            <canvas id="lossChart" role="img" aria-label="损失随迭代步数变化的折线图，纵轴为对数刻度的损失值。"></canvas>
+          </div>
+        </div>
+
+        <div class="lab-panel">
+          <div class="control">
+            <div class="control-head">
+              <label class="control-label" for="lr">学习率 η</label>
+              <output class="control-value" id="lrValue" for="lr">0.18</output>
+            </div>
+            <input type="range" id="lr" min="0.02" max="0.85" step="0.01" value="0.18" aria-describedby="lrBand">
+            <div class="lr-scale" aria-hidden="true"><span>太小</span><span>合适</span><span>偏大</span></div>
+            <p class="control-hint is-good" id="lrBand">合适 — 速度与稳定兼顾，几十步内滑进谷底</p>
+          </div>
+
+          <div class="lab-actions">
+            <button class="btn-ui" type="button" id="stepBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5v14"/><path d="m19 6-9 6 9 6z"/></svg>
+              单步
+            </button>
+            <button class="btn-ui is-primary is-running-play" type="button" id="autoBtn" aria-pressed="false">
+              <svg class="icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.8v14.4L19 12z"/></svg>
+              <svg class="icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14"/><path d="M15 5v14"/></svg>
+              <span id="autoLabel">自动训练</span>
+            </button>
+            <button class="btn-ui" type="button" id="resetBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5V10H9"/></svg>
+              重置
+            </button>
+          </div>
+
+          <div class="lab-status control-wide">
+            <span class="status-pill" id="statusPill" role="status" aria-live="polite">待训练</span>
+            <span class="status-detail" id="statusDetail">点击画布选一个起点，或按方向键微调</span>
+          </div>
+
+          <div class="readouts">
+            <div class="readout">
+              <span class="readout-label">步数</span>
+              <span class="readout-value" id="stepOut">0<small>/300</small></span>
+            </div>
+            <div class="readout is-accent">
+              <span class="readout-label">当前损失</span>
+              <span class="readout-value" id="lossOut">5.75</span>
+            </div>
+            <div class="readout">
+              <span class="readout-label">学习率 η</span>
+              <span class="readout-value" id="lrOut">0.18</span>
+            </div>
+            <div class="readout">
+              <span class="readout-label">梯度 |∇L|</span>
+              <span class="readout-value" id="gradOut">0.44</span>
+            </div>
+          </div>
+
+          <p class="lab-note"><strong>怎么读这块实验</strong>：损失曲线用对数纵轴，绿色虚线是全局谷底 2.31。同一片地形有三种归宿——滑进最近的谷底、被小洼地拦住（局部最优）、以及步长过大时来回横跳。最多 300 步，数值失控会自动停止。这片地形的曲率有上限，0.85 时表现为有界横跳；真实模型里更陡的曲率会直接让数值爆炸。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="shell article-shell">
+    <div class="recap">
+      <div class="recap-head">
+        <div class="section-label">RECAP <span>· 三句话带走</span></div>
+      </div>
+      <div class="recap-grid">
+        <div class="recap-card">
+          <span>01</span>
+          <p>参数是地面坐标，损失是海拔。训练，就是在看不见的地形里找谷底。</p>
+        </div>
+        <div class="recap-card">
+          <span>02</span>
+          <p>梯度 ∇L 指向最陡上坡；下山只需加一个负号，每一步都重新算一次。</p>
+        </div>
+        <div class="recap-card">
+          <span>03</span>
+          <p>学习率太小是慢，太大是险。合适的步长，比聪明的方向更常被低估。</p>
+        </div>
+      </div>
+      <a class="next-topic" href="fourier.html">
+        <div>
+          <span class="next-topic-label">下一个专题</span>
+          <h3>傅里叶变换：把一段声音拆成音叉</h3>
+          <p>任何波形都能拆成一组正弦波：从降噪到 JPEG，背后都是这一招。</p>
+        </div>
+        <span class="next-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="m13 5.5 6.5 6.5-6.5 6.5"/></svg>
+        </span>
+      </a>
+      <p class="source-note"><strong>本页实现</strong> 纯原生 JavaScript + Canvas 2D，无外部库、无网络请求。损失函数 f(x, y) = 0.15(x² + y²) + 0.8 sin(1.7x)cos(1.7y) + 3，定义域 x ∈ [−4, 4]、y ∈ [−3, 3]；解析梯度 ∂L/∂x = 0.3x + 1.36cos(1.7x)cos(1.7y)，∂L/∂y = 0.3y − 1.36sin(1.7x)sin(1.7y)。颜色越暖海拔越高，等值线间距约 0.18。参考：Rumelhart, Hinton &amp; Williams, <em>Learning representations by back-propagating errors</em>, Nature, 1986。</p>
+    </div>
+  </div>
+</main>
+<div data-site-footer></div>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/gradient.js"></script>
+</body>
+</html>

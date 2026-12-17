@@ -1,0 +1,169 @@
+/* ============================================================
+   看见 SEE LAB — 傅里叶专题页面专属样式
+   仅包含本页私有内容：画布辅助、波形图例、动态公式。
+   不覆盖任何共享类，全部选择器限定在 fourier 页面内。
+   ============================================================ */
+
+.topic-page[data-page="fourier"] {
+  --wave-cyan: #5eead4;
+  --wave-sky: #7dd3fc;
+  --wave-ideal: #fbbf24;
+  --wave-phase: #a78bfa;
+}
+
+.topic-page[data-page="fourier"] .canvas-frame {
+  --canvas-ratio: 16 / 10;
+}
+
+/* 画布下方图例：说明三条线的含义 */
+.fourier-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+  margin-top: 10px;
+  padding: 0 4px;
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+}
+
+.fourier-legend .fl-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.fourier-legend .fl-item::before {
+  content: "";
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.75;
+}
+
+.fourier-legend .fl-synth {
+  color: rgba(94, 234, 212, 0.9);
+}
+
+.fourier-legend .fl-synth::before {
+  background: var(--wave-cyan);
+  box-shadow: 0 0 8px rgba(94, 234, 212, 0.65);
+}
+
+.fourier-legend .fl-ideal {
+  color: rgba(251, 191, 36, 0.85);
+}
+
+.fourier-legend .fl-ideal::before {
+  background: repeating-linear-gradient(
+    to right,
+    var(--wave-ideal) 0 3px,
+    transparent 3px 6px
+  );
+  box-shadow: none;
+}
+
+.fourier-legend .fl-phase {
+  color: rgba(167, 139, 250, 0.9);
+}
+
+.fourier-legend .fl-phase::before {
+  width: 2px;
+  height: 11px;
+  border-radius: 1px;
+  background: var(--wave-phase);
+  box-shadow: 0 0 7px rgba(167, 139, 250, 0.75);
+}
+
+.fourier-legend .fl-epi {
+  color: rgba(148, 163, 184, 0.7);
+}
+
+.fourier-legend .fl-epi::before {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid rgba(94, 234, 212, 0.55);
+  box-shadow: none;
+}
+
+/* 控制面板里的"当前级数"小卡片 */
+.lab-formula {
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: rgba(6, 8, 13, 0.45);
+}
+
+.lab-formula-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.lab-formula code {
+  display: block;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.topic-page[data-page="fourier"] .readout-value.is-text {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* 试听按钮在不可用状态下的视觉反馈 */
+.topic-page[data-page="fourier"] .btn-ui[aria-disabled="true"] {
+  color: var(--faint);
+  border-color: var(--line);
+  cursor: not-allowed;
+}
+
+.topic-page[data-page="fourier"] .btn-ui[aria-disabled="true"]:hover {
+  border-color: var(--line);
+  background: rgba(18, 26, 38, 0.65);
+  color: var(--faint);
+}
+
+/* 窄屏：把画布改成竖版，上下分区更好读 */
+@media (max-width: 640px) {
+  .topic-page[data-page="fourier"] .canvas-frame {
+    --canvas-ratio: 2 / 3;
+  }
+
+  .fourier-legend {
+    gap: 5px 13px;
+    font-size: 8.5px;
+    letter-spacing: 0.06em;
+  }
+
+  .fourier-legend .fl-item:not(.fl-phase):not(.fl-epi)::before {
+    width: 14px;
+  }
+
+  .lab-formula code {
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fourier-legend .fl-synth::before {
+    box-shadow: none;
+  }
+}

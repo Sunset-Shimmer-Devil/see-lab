@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>时间为什么会变慢 · 看见 SEE LAB</title>
+    <meta
+      name="description"
+      content="用一座会运动的光钟，理解狭义相对论的时间膨胀：光速不变，光程变长，时间只能变慢。拖动速度滑块，亲手比较两个时钟。"
+    />
+    <meta name="theme-color" content="#06080d" />
+    <meta property="og:title" content="时间为什么会变慢 · 看见 SEE LAB" />
+    <meta
+      property="og:description"
+      content="同一束光，在静止与高速运动的光钟里走不同的路。拨动速度滑块，看见洛伦兹因子如何把时间拉长。"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2306080d'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23fbbf24' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23fbbf24'/%3E%3Ccircle cx='47' cy='21' r='3' fill='%23fb7185'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="../assets/css/site.css" />
+    <link rel="stylesheet" href="../assets/css/topic.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <style>
+      .rel-canvas-frame { --canvas-ratio: 16 / 9.4; }
+      @media (max-width: 720px) {
+        .rel-canvas-frame { --canvas-ratio: 4 / 5; }
+      }
+    </style>
+  </head>
+  <body class="topic-page" data-root="../" data-page="relativity" data-accent="amber">
+    <div data-site-header></div>
+
+    <main class="topic-main" id="main">
+      <div class="ambient-orb" aria-hidden="true"></div>
+
+      <section class="topic-hero" aria-labelledby="topic-title">
+        <div class="shell">
+          <nav class="breadcrumb" aria-label="面包屑">
+            <a href="../index.html">首页</a>
+            <span class="sep">/</span>
+            <span>物理</span>
+            <span class="sep">/</span>
+            <span class="current">时间膨胀</span>
+          </nav>
+
+          <div class="topic-hero-grid">
+            <div>
+              <p class="topic-kicker">PHYSICS · 狭义相对论</p>
+              <h1 class="topic-title" id="topic-title">
+                当速度接近光速，<span class="accent">时间开始变慢。</span>
+              </h1>
+              <p class="topic-lead">
+                同一束光，在静止的光钟里走一条短线，在高速运动的光钟里却要走一条斜线。
+                光速不能变，于是变的是——时间本身。
+              </p>
+            </div>
+            <div class="topic-meta">
+              <span class="topic-meta-item"><strong>约 6 分钟</strong> 阅读</span>
+              <span class="topic-meta-item"><strong>01</strong> 个可调实验</span>
+              <span class="topic-meta-item"><strong>光钟</strong> 思想实验</span>
+            </div>
+          </div>
+
+          <div class="hero-equation" aria-label="洛伦兹因子公式">
+            <span class="eq-accent">γ</span>
+            <span>=</span>
+            <span>1 / √(1 − <span class="eq-accent">β</span>²)</span>
+            <span class="eq-sep">·</span>
+            <span class="eq-text">β = v / c，速度越接近光速，γ 越大</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="shell article-shell">
+        <div class="article-grid">
+          <aside class="toc" aria-label="本页目录">
+            <p class="toc-title">On this page</p>
+            <ol>
+              <li><a href="#idea">一个不情愿的结论</a></li>
+              <li><a href="#clock">把时间装进光钟</a></li>
+              <li><a href="#slow">慢下来的不只是钟</a></li>
+              <li><a href="#limit">为什么你感觉不到</a></li>
+              <li><a href="#lab">亲手拨动光速</a></li>
+            </ol>
+            <p class="toc-note"><span>提示</span>本页实验使用理想光钟模型，忽略加速过程与引力效应。</p>
+          </aside>
+
+          <article class="article-body">
+            <section id="idea">
+              <p class="section-label"><span>01</span> 两条公设</p>
+              <h2>一个不情愿的结论</h2>
+              <p>
+                1905 年，爱因斯坦把两条看似温和的事实并列放在一起：第一，
+                <strong>物理规律在所有惯性参考系中都一样</strong>；第二，
+                <strong>真空中的光速对任何观察者都是同一个常数 c</strong>。
+                第二条尤其奇怪——不管你迎着光跑还是追着光跑，测到的光速都不会变。
+              </p>
+              <p>
+                如果光速绝对不变，而速度等于路程除以时间，那么当光走的路程变长时，
+                要让速度保持不变，<em>时间就必须跟着改变</em>。这不是数学游戏，
+                而是一条被实验反复验证的几何约束。时间不再是宇宙背景里均匀滴答的钟，
+                它成了可以被速度“旋转”的维度。
+              </p>
+              <div class="callout">
+                <span class="callout-label">先记住这一句</span>
+                <p>光速是锁死的。路程变长，时间只能变慢。相对论的所有反直觉，几乎都从这道算术题里长出来。</p>
+              </div>
+            </section>
+
+            <section id="clock">
+              <p class="section-label"><span>02</span> 光钟</p>
+              <h2>把时间装进一座光钟</h2>
+              <p>
+                想象一座最简单的钟：上下两面镜子，中间一个光子来回反弹。
+                光子从下镜面出发，到达上镜面再返回，算作“滴答”一次。
+                在钟自己的参考系里，光走的是笔直的竖线，一次往返的时间是
+                <em>Δτ = 2L / c</em>，其中 L 是两面镜子的距离。
+              </p>
+              <p>
+                现在让这座钟以速度 v 向右运动。站在地面上的我们，会看到光子一边上下反弹，
+                一边跟着钟向右漂移。它走过的路线不再是竖线，而是一条<strong>斜线</strong>。
+                斜线比竖线长。可是光速还是 c。于是这次往返所花的时间，必然比
+                Δτ 更长。
+              </p>
+              <div class="formula">
+                <div class="formula-main">
+                  Δt = <span class="sym">γ</span> · Δτ
+                  <span style="color: var(--faint); padding: 0 12px">,</span>
+                  <span class="sym">γ</span> = 1 / √(1 − v²/c²)
+                </div>
+                <div class="formula-note">Δt：地面参考系测得的时间 · Δτ：光钟自己经历的时间（固有时）</div>
+              </div>
+              <p>
+                这个系数 γ（伽马）叫<strong>洛伦兹因子</strong>。v 很小时，γ 几乎等于 1，
+                两座钟看不出差别；v 越接近 c，γ 越大，运动钟的一秒就被拉得越长。
+                当 v 趋近 c，γ 趋近无穷大——这也是为什么有质量的物体无法被加速到光速。
+              </p>
+              <dl class="term-grid">
+                <div class="term">
+                  <dt>固有时 Δτ</dt>
+                  <dd>跟着钟一起运动的观察者所经历的时间。它是不变的，是钟自己的“私人时间”。</dd>
+                </div>
+                <div class="term">
+                  <dt>坐标时 Δt</dt>
+                  <dd>地面参考系用一整排同步钟测得的时间。不同参考系会有不同的坐标时。</dd>
+                </div>
+                <div class="term">
+                  <dt>洛伦兹因子 γ</dt>
+                  <dd>连接两者的比例。β = 0.99 时 γ ≈ 7.09，动钟走 1 秒，地面已过 7.09 秒。</dd>
+                </div>
+                <div class="term">
+                  <dt>光速不变</dt>
+                  <dd>不是“光比较快”，而是 c 是时空结构的一部分。所有惯性观察者共享同一个 c。</dd>
+                </div>
+              </dl>
+            </section>
+
+            <section id="slow">
+              <p class="section-label"><span>03</span> 不止是钟</p>
+              <h2>慢下来的，不只是钟</h2>
+              <p>
+                光钟只是一个思想实验。真正让相对论成立的是：<strong>所有物理过程都遵守同一套规则</strong>。
+                如果只有某一种钟变慢，我们就可以用别的钟来定义“绝对时间”，
+                相对性原理立刻被破坏。因此，原子的振动、细胞的代谢、人的衰老、
+                甚至你此刻的思考，在高速运动时都会以同样的比例变慢。
+              </p>
+              <p>
+                这已经在实验中反复出现。宇宙射线在大气层高处撞出的 μ 子，静止寿命只有约
+                2.2 微秒，按经典计算根本来不及落到地面；但它们以接近光速飞行时，
+                在地面参考系里的寿命被 γ 拉长，于是能穿过几公里的大气抵达探测器。
+                这不是 μ 子“更结实”了，而是它的时间被拉长了。
+              </p>
+              <div class="pull-quote">
+                <p>“时间变慢”不是钟坏了，而是不同观察者切开了不同的时空切片。</p>
+                <cite>One observer's tick is another observer's interval</cite>
+              </div>
+              <div class="callout">
+                <span class="callout-label">常见误解</span>
+                <p>
+                  “既然运动是相对的，那到底谁更年轻？”——两个人在匀速相对运动时，
+                  各自都觉得对方的钟慢，这并不矛盾。要比较谁更年轻，必须让其中一个人掉头、
+                  回到同一地点；掉头时的加速会打破对称，答案取决于谁改变了参考系。
+                </p>
+              </div>
+            </section>
+
+            <section id="limit">
+              <p class="section-label"><span>04</span> 日常尺度</p>
+              <h2>为什么你感觉不到</h2>
+              <p>
+                时间膨胀不是只在星际旅行里才出现。你坐飞机、跑步、甚至坐着不动，
+                都在经历它。只是这个效应小到离谱。以 1000 km/h 的客机为例，
+                β ≈ 9.3 × 10⁻⁷，γ 与 1 的差别在小数点后第 13 位——
+                飞一辈子，累积的差异也只有纳秒量级。
+              </p>
+              <dl class="term-grid">
+                <div class="term">
+                  <dt>β = 0.10</dt>
+                  <dd>γ ≈ 1.005。动钟慢 0.5%，日常速度很难察觉，但粒子加速器里已经很重要。</dd>
+                </div>
+                <div class="term">
+                  <dt>β = 0.50</dt>
+                  <dd>γ ≈ 1.155。动钟走 1 秒，地面约过 1.155 秒。</dd>
+                </div>
+                <div class="term">
+                  <dt>β = 0.90</dt>
+                  <dd>γ ≈ 2.294。动钟慢到约 43.6%，星际尺度上的差异开始明显。</dd>
+                </div>
+                <div class="term">
+                  <dt>β = 0.99</dt>
+                  <dd>γ ≈ 7.089。动钟走 1 秒，地面已经过去 7 秒多。再往上，γ 会急剧飙升。</dd>
+                </div>
+              </dl>
+              <p>
+                这也是 GPS 卫星必须做相对论修正的原因之一：卫星在高速运动，
+                时间会变慢；但它又处在更弱的引力场里，时间会变快。
+                两种效应方向相反、大小不同，工程师必须把它们一起算进去，否则定位每天会漂移数公里。
+              </p>
+            </section>
+          </article>
+        </div>
+      </div>
+
+      <section class="lab-section" id="lab" aria-labelledby="lab-title">
+        <div class="shell">
+          <div class="lab-head reveal">
+            <p class="section-kicker"><span>05</span> / 互动实验</p>
+            <h2 id="lab-title">亲手拨动速度，<em>看时间被拉长。</em></h2>
+            <p>
+              左边是静止的光钟，右边是同一座钟随飞船高速运动时的地面视角。
+              拖动速度滑块，比较两边走过的秒数。注意：光速始终不变，变的是光程和时间。
+            </p>
+          </div>
+
+          <div class="lab-shell reveal">
+            <div class="lab-stage">
+              <div class="lab-stage-bar">
+                <span class="lab-badge">LIGHT CLOCK · LIVE</span>
+                <span>GROUND FRAME / 地面参考系</span>
+              </div>
+              <div class="canvas-frame rel-canvas-frame">
+                <canvas
+                  id="relativity-canvas"
+                  role="img"
+                  aria-label="两座光钟的实时动画：左侧为静止光钟，右侧为高速运动光钟。光子在两块镜面之间往返，右侧光子的路径因钟的运动而拉长。"
+                >
+                  你的浏览器不支持 Canvas。实验仍然可以用数值方式理解：γ = 1 / √(1 − β²)。
+                </canvas>
+              </div>
+              <p class="canvas-hint">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 8v4l2.5 2.5" />
+                </svg>
+                右侧的钟越接近光速，光子往返一次所需的地面时间就越长。光子本身没有变慢——它走过的路更长了。
+              </p>
+            </div>
+
+            <aside class="lab-panel" aria-label="光钟实验控制面板">
+              <div class="control">
+                <div class="control-head">
+                  <label class="control-label" for="beta">速度 β = v / c</label>
+                  <output class="control-value" id="beta-value" for="beta">0.800</output>
+                </div>
+                <input id="beta" type="range" min="0" max="0.995" step="0.005" value="0.8" />
+                <div class="control-hint">0 = 静止 · 0.995 = 光速的 99.5%</div>
+              </div>
+
+              <div class="control">
+                <span class="control-label" id="preset-label">快速预设</span>
+                <div class="segmented" role="group" aria-labelledby="preset-label">
+                  <button type="button" data-beta="0" aria-pressed="false">静止</button>
+                  <button type="button" data-beta="0.5" aria-pressed="false">0.5 c</button>
+                  <button type="button" data-beta="0.9" aria-pressed="false">0.9 c</button>
+                  <button type="button" data-beta="0.99" aria-pressed="false">0.99 c</button>
+                </div>
+              </div>
+
+              <div class="readouts">
+                <div class="readout is-accent">
+                  <span class="readout-label">洛伦兹因子 γ</span>
+                  <span class="readout-value" id="gamma-readout">1.667</span>
+                </div>
+                <div class="readout">
+                  <span class="readout-label">时间流速</span>
+                  <span class="readout-value" id="rate-readout">60.0<small>%</small></span>
+                </div>
+                <div class="readout">
+                  <span class="readout-label">地面 Δt</span>
+                  <span class="readout-value" id="ground-readout">0.0<small>s</small></span>
+                </div>
+                <div class="readout">
+                  <span class="readout-label">动钟 Δτ</span>
+                  <span class="readout-value" id="proper-readout">0.0<small>s</small></span>
+                </div>
+              </div>
+
+              <div class="mini-chart" style="height: 96px" aria-hidden="true">
+                <span class="mini-chart-head">γ vs β</span>
+                <canvas id="gamma-chart"></canvas>
+              </div>
+
+              <div class="lab-actions">
+                <button class="btn-ui is-primary" type="button" id="toggle-play">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+                  <span>暂停</span>
+                </button>
+                <button class="btn-ui" type="button" id="reset-clock">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5" /></svg>
+                  重置
+                </button>
+              </div>
+
+              <p class="status-pill" id="time-status">时间流速 60.0%</p>
+              <p class="lab-note">
+                <strong>观察重点：</strong>把 β 从 0.9 慢慢推到 0.99，γ 会从 2.29 涨到 7.09。
+                时间膨胀不是线性的——越靠近光速，每一点速度都变得更“贵”。
+              </p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <div class="shell article-shell">
+        <section class="recap" aria-labelledby="recap-title">
+          <div class="recap-head">
+            <h2 id="recap-title">带走三个直觉</h2>
+            <p class="section-side">Three takeaways</p>
+          </div>
+          <div class="recap-grid">
+            <div class="recap-card">
+              <span>01</span>
+              <p>光速对所有惯性观察者都一样。为了让这句话成立，时间必须变成相对的。</p>
+            </div>
+            <div class="recap-card">
+              <span>02</span>
+              <p>运动的钟走得更慢，比例是 γ。速度越接近 c，γ 增长得越快，永远到不了无穷大。</p>
+            </div>
+            <div class="recap-card">
+              <span>03</span>
+              <p>变慢的是所有物理过程，不只是机械钟。比较谁更年轻，需要回到同一个地点。</p>
+            </div>
+          </div>
+        </section>
+
+        <a class="next-topic" href="gradient.html">
+          <div>
+            <p class="next-topic-label">NEXT EXPERIMENT · 03</p>
+            <h3>机器如何从错误里找到方向</h3>
+            <p>从时间的几何，跳到损失函数的山谷。亲手调一次学习率。</p>
+          </div>
+          <span class="next-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </span>
+        </a>
+
+        <p class="source-note">
+          <strong>说明：</strong>本页数值基于狭义相对论理想光钟模型，忽略加速过程、引力与观测延迟；
+          γ 在 β → 1 时趋于无穷大。μ 子寿命与 GPS 修正为科普量级近似。
+        </p>
+      </div>
+    </main>
+
+    <div data-site-footer></div>
+    <script src="../assets/js/site.js"></script>
+    <script src="../assets/js/relativity.js"></script>
+  </body>
+</html>
